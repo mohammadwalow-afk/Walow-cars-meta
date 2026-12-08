@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Mohammad Walow - Walow AI Code">
+<meta name="theme-color" content="#050a14">
+<title>Walow Pro Ultra - محمد ولو</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#050a14;color:#f1f5f9;padding:14px;min-height:100vh}
+.container{max-width:900px;margin:0 auto;background:#0f192c;border:1px solid #233554;border-radius:18px;padding:20px;box-shadow:0 18px 42px rgba(0,0,0,.6)}
+.header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#070e1c,#11203d);border:1px solid #f59e0b;border-radius:14px;padding:16px;margin-bottom:16px}
+.header h1{font-size:21px;color:#fbbf24}
+.header p{font-size:13px;color:#cbd5e1}
+.badge{background:rgba(245,158,11,.16);border:1px solid #fbbf24;color:#fbbf24;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.cover{width:100%;border-radius:14px;border:1px solid #233554;margin-bottom:14px;max-height:320px;object-fit:cover;display:block}
+.card{background:#091120;border:1px solid #1e2f4d;border-radius:14px;padding:14px;margin-bottom:14px}
+.title{font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0}
+select,input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#060b16;color:#fff;font-size:14px;outline:none;margin-bottom:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:650px){.row2,.row3{grid-template-columns:1fr}}
+.vbox{background:#060c18;border:1px solid #243658;border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}
+.vbox img{width:100%;max-height:340px;object-fit:contain;border-radius:8px}
+.cap{margin-top:8px;color:#38bdf8;font-weight:700;font-size:13px}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn-scan{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#090d16}
+.btn-con{background:linear-gradient(135deg,#22c55e,#06b6d4);color:#04121a}
+.btn-blue{background:#0284c7;color:#fff}
+.btn-ai{background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:#fff}
+.btn-slate{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.btn-wa{background:#16a34a;color:#fff}
+.btn-danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid #ef4444}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#172338;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.tele{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:650px){.tele{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#060b16;border:1px solid #243658;border-radius:10px;padding:10px;text-align:center}
+.stat span{display:block;font-size:12px;color:#94a3b8}
+.stat strong{font-size:15px;color:#4ade80}
+.result{display:none;margin-top:14px;background:#060b16;border:1px solid #334155;border-right:4px solid #ef4444;border-radius:12px;padding:16px}
+.result h2{color:#f87171;font-size:17px}
+.ai{display:none;margin-top:12px;background:rgba(139,92,246,.1);border:1px solid #8b5cf6;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.7;white-space:pre-line}
+.note{font-size:12px;color:#94a3b8;margin-top:6px;line-height:1.6}
+.hist{margin-top:10px;display:grid;gap:8px}
+.hist div{background:#060b16;border:1px solid #233554;border-radius:10px;padding:10px;font-size:13px}
+.footer{margin-top:16px;text-align:center;font-size:12px;color:#94a3b8;border-top:1px solid #243658;padding-top:12px}
+.smallimg{width:100%;border-radius:12px;border:1px solid #233554;margin-top:8px}
+.ltr{direction:ltr}
+@media print{body{background:#fff;color:#000}.no-print,.btn,.chips{display:none!important}.container,.card,.result{background:#fff;color:#000;border-color:#ccc;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div><h1>🚗 Walow Pro Ultra - فحص أعطال المركبات</h1><p>© محمد ولو - Walow AI Code - الدفعة الأولى V1</p></div><div class="badge">AI + PRO</div></div>
+<img src="workshop.jpg" class="cover" alt="ورشة" onerror="this.style.display='none'">
+<div class="card">
+<div class="title">🌐 اللغة</div>
+<div class="row2"><select id="langSelect" onchange="changeLang()"><option value="ar">العربية</option><option value="ckb">کوردی سۆرانی</option><option value="en">English</option></select><select id="vehicleSelect" onchange="changeVehicle()"><option value="sedan">سيدان Sedan</option><option value="suv">دفع رباعي SUV</option><option value="pickup">بيك أب Pickup</option><option value="truck">شاحنة Truck</option><option value="ev">كهربائية EV</option><option value="bus">باص Bus</option><option value="moto">دراجة Moto</option></select></div>
+<div class="row3"><input id="clientInput" placeholder="اسم العميل / الورشة"><input id="modelInput" placeholder="الموديل / السنة"><input id="plateInput" placeholder="رقم اللوحة"></div>
+<input id="vinInput" maxlength="17" placeholder="VIN - 17 خانة (اختياري)" class="ltr" style="text-transform:uppercase">
+<div class="vbox"><img id="activeImg" src="sedan.jpg" alt="vehicle" onerror="this.src='sensors.jpg'"><div id="vehicleCaption" class="cap">المركبة الحالية: سيدان</div></div>
+<div class="row2"><button class="btn btn-con" onclick="connectObd()">🔌 اتصال حقيقي OBD-II</button><button class="btn btn-scan" onclick="startDemo()">🧪 وضع تجريبي Demo</button></div>
+<div id="connStatus" class="note">غير متصل. للاتصال الحقيقي استخدم Chrome على أندرويد مع قارئ ELM327 بلوتوث BLE. آيفون لا يدعم Web Bluetooth.</div>
+<img src="obd-port.jpg" class="smallimg" alt="مكان فيشة OBD" onerror="this.style.display='none'">
+<div class="note">مكان فيشة OBD: أسفل الستيرن، على يسار السائق في أغلب السيارات.</div>
+<div class="chips"><button class="chip" onclick="showScene('battery')">🔋 البطارية</button><button class="chip" onclick="showScene('cooling')">🌡️ التبريد</button><button class="chip" onclick="showScene('oil')">🛢️ الزيت</button><button class="chip" onclick="showScene('sensors')">🎛️ الحساسات</button><button class="chip" onclick="showScene('brakes')">🛑 الفرامل ABS</button><button class="chip" onclick="showScene('fuel')">⛽ الوقود</button><button class="chip" onclick="showScene('dashboard')">💡 لمبات الطبلون</button><button class="chip" onclick="showScene('parts')">🔧 قطع الصيانة</button></div>
+<div class="tele"><div class="stat"><span>الفولتية</span><strong id="voltVal">--</strong></div><div class="stat"><span>حرارة المحرك</span><strong id="tempVal">--</strong></div><div class="stat"><span>RPM</span><strong id="rpmVal">--</strong></div><div class="stat"><span>صحة المركبة</span><strong id="healthVal">--</strong></div></div>
+<div id="healthNote" class="note"></div>
+</div>
+<div class="card">
+<div class="title">2. رمز العطل والتكلفة بالدينار العراقي</div>
+<label>أدخل رمز العطل (مثال: P0300)</label>
+<input id="codeInput" class="ltr" placeholder="P0300 / P0171 / P0118 ..." onkeydown="if(event.key==='Enter') searchCode()">
+<div class="chips" id="quickChips"></div>
+<div class="row2"><div><label>تكلفة القطع (د.ع)</label><input type="number" id="partsCost" value="0" min="0" oninput="refreshCost()"></div><div><label>أجور اليد (د.ع)</label><input type="number" id="laborCost" value="0" min="0" oninput="refreshCost()"></div></div>
+<div class="row2"><button class="btn btn-blue" onclick="searchCode()">🔍 فحص وإظهار العطل</button><button class="btn btn-ai" onclick="runAi()">🤖 تحليل ذكي محلي</button></div>
+<div id="resultPanel" class="result"><h2 id="resCode"></h2><p id="resDesc" style="margin:8px 0;line-height:1.7"></p><p><b>القطعة:</b> <span id="resPart" style="color:#fbbf24"></span></p><p><b>الإصلاح:</b> <span id="resFix" style="color:#4ade80"></span></p><p><b>الخطورة:</b> <span id="resSev"></span></p><p><b>التكلفة الإجمالية:</b> <span id="resCost" style="color:#fbbf24;font-weight:700">0 د.ع</span></p><div id="aiBox" class="ai"></div><div class="row2"><button class="btn btn-slate" onclick="speakReport()">🔊 نطق التقرير</button><button class="btn btn-slate" onclick="stopSpeak()">⏹️ إيقاف</button></div><div class="row2"><button class="btn btn-wa" onclick="shareWA()">📲 واتساب</button><button class="btn btn-slate" onclick="window.print()">🖨️ طباعة / PDF</button></div></div>
+</div>
+<div class="card"><div class="title">3. سجل فحوصات الورشة</div><div id="historyList" class="hist"></div><button class="btn btn-danger" onclick="clearHistory()">🗑️ مسح السجل</button></div>
+<div class="footer">© محمد ولو - Walow Pro Ultra V1 - جميع الحقوق محفوظة - الأسعار بالدينار العراقي</div>
+</div>
+<script>
+const IMG={sedan:"sedan.jpg",suv:"suv.jpg",pickup:"pickup.jpg",truck:"truck.jpg",ev:"ev.jpg",bus:"bus.jpg",moto:"moto.jpg",battery:"battery.jpg",cooling:"cooling.jpg",oil:"oil.jpg",sensors:"sensors.jpg",brakes:"brakes.jpg",fuel:"fuel.jpg",fuelpump:"fuelpump.jpg",ignition:"ignition.jpg",dashboard:"dashboard.jpg",parts:"parts.jpg",workshop:"workshop.jpg",obdPort:"obd-port.jpg"};
+const DTC={
+"P0101":{desc:"حساس تدفق الهواء MAF - قراءة خارج النطاق. يسبب صرف وقود وضعف عزم.",part:"حساس الهواء MAF / MAP",fix:"نظف الحساس بسائل خاص، افحص الفلتر والخراطيم، ثم استبدل الحساس إذا بقي الكود.",sev:"متوسطة"},
+"P0118":{desc:"حساس حرارة سائل التبريد - إشارة عالية. غالبا سلك مفصول أو حساس تالف.",part:"حساس حرارة سائل التبريد ECT",fix:"افحص الفيشة والأسلاك، قارن القراءة بمقياس حرارة حقيقي قبل تغيير أي قطعة.",sev:"عالية - لا تمش بالسيارة إذا ارتفعت الحرارة"},
+"P0171":{desc:"النظام فقير Bank 1 - هواء زائد أو وقود قليل. ليس حساس أكسجين وحده.",part:"منظومة الوقود والهواء",fix:"افحص تسرب الهواء، فلتر الوقود، البخاخات، وحساس الهواء.",sev:"متوسطة"},
+"P0300":{desc:"تقطيع عشوائي في عدة أسطوانات - Misfire عام.",part:"البلكات / الكويلات / البخاخات",fix:"افحص البلكات والكويلات أولا، ثم ضغط الوقود والبخاخات.",sev:"عالية"},
+"P0335":{desc:"حساس الكرنك - لا توجد إشارة أو إشارة متقطعة.",part:"حساس الكرنك CKP",fix:"افحص الفيشة والأسلاك والحساس، وتأكد من تثبيته.",sev:"عالية - قد تنطفئ السيارة فجأة"},
+"P0420":{desc:"كفاءة دبة التلوث Catalytic منخفضة - شائع بسبب البنزين.",part:"دبة التلوث + حساس الأكسجين",fix:"افحص حساس الأكسجين أولا، لا تغير الدبة قبل التأكد.",sev:"متوسطة"},
+"P0505":{desc:"مشكلة في التحكم بالهواء الخامل IAC - تذبذب RPM.",part:"صمام الهواء الخامل IAC",fix:"نظف بوابة الهواء والصمام، افحص تسرب الهواء.",sev:"متوسطة"},
+"P0562":{desc:"فولتية النظام منخفضة - البطارية أو الدينامو.",part:"البطارية / الدينامو",fix:"قس الفولتية: يجب أن تكون 13.8 فولت والمحرك شغال. افحص القشاط والتوصيلات.",sev:"متوسطة"},
+"P0087":{desc:"ضغط الوقود منخفض - مضخة ضعيفة أو فلتر مسدود.",part:"مضخة الوقود / فلتر الوقود",fix:"قس ضغط الوقود، افحص الفلتر والمضخة.",sev:"عالية"},
+"P0520":{desc:"حساس ضغط الزيت - قراءة غير صحيحة.",part:"حساس ضغط الزيت",fix:"افحص مستوى الزيت والفيشة قبل تغيير الحساس.",sev:"عالية - لا تمش إذا كانت لمبة الزيت مشتعلة"},
+"C0035":{desc:"حساس سرعة العجلة الأمامية - إشارة ABS.",part:"حساس ABS",fix:"نظف الحساس والحلقة المسننة، افحص الأسلاك.",sev:"متوسطة"}
+};
+let activeCodes=[];
+function $(id){return document.getElementById(id)}
+function fmt(n){return Number(n||0).toLocaleString('ar-IQ')+" د.ع"}
+function changeVehicle(){let v=$('vehicleSelect').value;$('activeImg').src=IMG[v]||IMG.sedan;$('vehicleCaption').textContent="المركبة الحالية: "+$('vehicleSelect').selectedOptions[0].text}
+function showScene(k){if(IMG[k]){$('activeImg').src=IMG[k];$('vehicleCaption').textContent="القسم: "+k}}
+function changeLang(){let l=$('langSelect').value;if(l==='ckb'){document.documentElement.lang='ckb';alert('کوردی سۆرانی - وەشانی V1')}else if(l==='en'){document.documentElement.lang='en';document.dir='ltr';alert('English version - V1')}else{document.documentElement.lang='ar';document.dir='rtl'}}
+function startDemo(){$('connStatus').textContent="⚠️ وضع تجريبي: القيم محاكاة وليست من سيارة حقيقية.";$('voltVal').textContent="13.8 V";$('tempVal').textContent="98 °C";$('rpmVal').textContent="6750";updateHealth([])}
+function connectObd(){if(!('bluetooth' in navigator)){$('connStatus').textContent="❌ المتصفح لا يدعم Web Bluetooth. استعمل Chrome على أندرويد.";return}$('connStatus').textContent="⏳ جارٍ الاتصال... اختر جهاز ELM327 من القائمة.";navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['0000fff0-0000-1000-8000-00805f9b34fb']}).then(d=>{$('connStatus').textContent="✅ متصل بـ: "+d.name}).catch(e=>{$('connStatus').textContent="❌ فشل الاتصال: "+e.message})}
+function updateHealth(codes){activeCodes=codes;let h=100;if(codes.length===1)h=85;else if(codes.length===2)h=70;else if(codes.length>=3)h=55;else h=100;$('healthVal').textContent=h+"%";$('healthNote').textContent=codes.length===0?"الحالة: ممتازة - لا توجد أكواد أعطال.":"الحالة تقدير تقريبي من عدد الأكواد: "+codes.length+" كود - تحتاج صيانة."}
+function searchCode(){let c=$('codeInput').value.trim().toUpperCase();if(!c){alert("أدخل رمز عطل مثل P0300");return}let d=DTC[c];$('resultPanel').style.display='block';if(!d){$('resCode').textContent=c+" - غير موجود في القاعدة";$('resDesc').textContent="الرمز غير موجود في قاعدة الدفعة الأولى. أضفه في الدفعة الثانية.";$('resPart').textContent="-";$('resFix').textContent="-";$('resSev').textContent="-";return}$('resCode').textContent=c;$('resDesc').textContent=d.desc;$('resPart').textContent=d.part;$('resFix').textContent=d.fix;$('resSev').textContent=d.sev;refreshCost();updateHealth([c]);saveHistory(c,d)}
+function refreshCost(){let t=Number($('partsCost').value||0)+Number($('laborCost').value||0);$('resCost').textContent=fmt(t)}
+function runAi(){let c=$('codeInput').value.trim().toUpperCase();let d=DTC[c];let b=$('aiBox');b.style.display='block';if(!d){b.textContent="أدخل رمزا صحيحا أولا.";return}b.textContent="🤖 تحليل ذكي محلي:\nالرمز "+c+" يعني: "+d.desc+"\nالاحتمال الأول: "+d.part+"\nابدأ بالفحص الرخيص أولا: الفيشة والأسلاك والتنظيف، قبل تغيير أي قطعة.\nإذا اختفى الكود بعد التنظيف، لا تغير القطعة.\nالتكلفة تقديرية بالدينار العراقي، وتختلف حسب الأصلي والتجاري."}
+function speakReport(){let t=$('resDesc').textContent;if(!t)return;let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.95;speechSynthesis.speak(u)}
+function stopSpeak(){speechSynthesis.cancel()}
+function shareWA(){let t="تقرير Walow Pro Ultra\nالرمز: "+$('resCode').textContent+"\n"+$('resDesc').textContent+"\nالتكلفة: "+$('resCost').textContent;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function saveHistory(c,d){let h=JSON.parse(localStorage.getItem("walow_v1")||"[]");h.unshift({c:c,client:$('clientInput').value,model:$('modelInput').value,plate:$('plateInput').value,date:new Date().toLocaleString('ar-IQ')});localStorage.setItem("walow_v1",JSON.stringify(h.slice(0,30)));renderHistory()}
+function renderHistory(){let h=JSON.parse(localStorage.getItem("walow_v1")||"[]");$('historyList').innerHTML=h.length?h.map(x=>"<div><b>"+x.c+"</b> - "+(x.client||"زبون")+" - "+(x.model||"")+" - "+(x.plate||"")+"<br><small>"+x.date+"</small></div>").join(""):"<div>لا توجد فحوصات محفوظة بعد.</div>"}
+function clearHistory(){localStorage.removeItem("walow_v1");renderHistory()}
+let qc=["P0101","P0118","P0171","P0300","P0335","P0420","P0562","C0035"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
+renderHistory();updateHealth([]);
+</script>
+</body>
+</html>
