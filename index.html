@@ -234,3 +234,67 @@ function showScene(k){if(IMG[k]){$('systemImg').src=IMG[k];$('systemImg').style.
 function changeLang(){let l=$('langSelect').value;if(l==='ckb'){alert('کوردی سۆرانی - V3')}else if(l==='en'){document.dir='ltr';alert('English - V3')}else{document.dir='rtl'}}
 function startDemo(){$('connStatus').textContent="⚠️ وضع تجريبي.";$('voltVal').textContent="13.8 V";$('tempVal').textContent="98 °C";$('rpmVal').textContent="6750";updateHealth([])}
 function connectObd(){if(!('bluetoo
+function updateHealth(codes){let h=codes.length===0?100:codes.length===1?85:codes.length===2?70:55;$('healthVal').textContent=h+"%";$('healthNote').textContent=codes.length===0?"الحالة: ممتازة.":"عدد الأكواد: "+codes.length+" - تحتاج صيانة."}
+function diagnoseSymptom(){let b=$('symptomBox');b.style.display='block';b.textContent="🩺 تشخيص بدون جهاز:\n"+(SYM[$('symptomSelect').value]||"اختر عرضا.");}
+function diagnoseSound(){let t=$('soundInput').value.trim();let b=$('soundBox');b.style.display='block';if(!t){b.textContent="اكتب وصف الصوت أولا.";return}let s=t.toLowerCase();let out="🔊 تشخيص بالصوت:\n";if(s.includes("طقة")||s.includes("لف"))out+="طقة عند اللف: راس درايف شفت أو طوبة ميزان.";else if(s.includes("صفير")||s.includes("فرامل"))out+="صفير فرامل: بريكات مستهلكة.";else if(s.includes("خشخشة")||s.includes("صباح"))out+="خشخشة صباحا: قشاط مرتخي أو طرمبة ماء.";else if(s.includes("تقطيع"))out+="تقطيع: بلكات أو كويلات.";else out+="الوصف: "+t+"\nافحص الفيشة والتنظيف أولا.";b.textContent=out;}
+function searchCode(){let c=$('codeInput').value.trim().toUpperCase();if(!c){alert("أدخل رمز عطل");return}let d=DTC[c];$('resultPanel').style.display='block';if(!d){$('resCode').textContent=c+" - غير موجود";$('resDesc').textContent="غير موجود في V3.";$('resPart').textContent="-";$('resFix').textContent="-";$('resSev').textContent="-";return}$('resCode').textContent=c;$('resDesc').textContent=d.desc;$('resPart').textContent=d.part;$('resFix').textContent=d.fix;$('resSev').textContent=d.sev;refreshCost();updateHealth([c]);saveHistory(c)}
+function refreshCost(){let t=Number($('partsCost').value||0)+Number($('laborCost').value||0);$('resCost').textContent=fmt(t)}
+function runAi(){let c=$('codeInput').value.trim().toUpperCase();let d=DTC[c];let b=$('aiBox');b.style.display='block';if(!d){b.textContent="أدخل رمزا صحيحا أولا.";return}b.textContent="🤖 تحليل ذكي:\n"+c+" يعني: "+d.desc+"\nالاحتمال الأول: "+d.part+"\nابدأ بالفحص الرخيص أولا."}
+function compareRepair(){let bv=Number($('beforeVolt').value||0),av=Number($('afterVolt').value||0),bt=Number($('beforeTemp').value||0),at=Number($('afterTemp').value||0);let b=$('compareBox');b.style.display='block';if(!bv&&!bt){b.textContent="أدخل قراءة واحدة على الأقل.";return}let out="📊 مقارنة قبل / بعد:\n";if(bv&&av)out+="الفولتية: من "+bv+" إلى "+av+" - "+(av>=13.5?"✅ ممتاز":"⚠️ ضعيف")+"\n";if(bt&&at)out+="الحرارة: من "+bt+" إلى "+at+" - "+(at<=95?"✅ ممتاز":"⚠️ عالية")+"\n";b.textContent=out;}
+function speakReport(){let t=$('resDesc').textContent;if(!t)return;let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}
+function stopSpeak(){speechSynthesis.cancel()}
+function shareWA(){let t="تقرير Walow Pro Ultra V3\nالرمز: "+$('resCode').textContent+"\n"+$('resDesc').textContent+"\nالتكلفة: "+$('resCost').textContent;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function saveHistory(c){let h=load("walow_v3");h.unshift({c:c,client:$('clientInput').value,model:$('modelInput').value,plate:$('plateInput').value,date:new Date().toLocaleString('ar-IQ')});save("walow_v3",h.slice(0,30));renderHistory();updateStats()}
+function renderHistory(){let h=load("walow_v3");$('historyList').innerHTML=h.length?h.map(x=>"<div><b>"+x.c+"</b> - "+(x.client||"زبون")+" - "+(x.model||"")+" - "+(x.plate||"")+"<br><small>"+x.date+"</small></div>").join(""):"<div>لا توجد فحوصات محفوظة.</div>"}
+function clearHistory(){save("walow_v3",[]);renderHistory();updateStats()}
+function addCustomer(){let n=$('custName').value.trim(),p=$('custPhone').value.trim(),c=$('custCar').value.trim();if(!n){alert("أدخل اسم الزبون");return}let a=load("walow_customers");a.unshift({n:n,p:p,c:c,date:new Date().toLocaleString('ar-IQ')});save("walow_customers",a);$('custName').value="";$('custPhone').value="";$('custCar').value="";renderCustomers();updateStats()}
+function renderCustomers(){let a=load("walow_customers");$('customerList').innerHTML=a.length?a.map((x,i)=>"<div><b>"+x.n+"</b> - "+x.p+" - "+x.c+"<br><small>"+x.date+"</small> <button class='btn btn-danger' style='width:auto;padding:6px 10px' onclick='delCustomer("+i+")'>حذف</button></div>").join(""):"<div>لا يوجد زبائن بعد.</div>"}
+function delCustomer(i){let a=load("walow_customers");a.splice(i,1);save("walow_customers",a);renderCustomers();updateStats()}
+function clearCustomers(){save("walow_customers",[]);renderCustomers();updateStats()}
+function addAppt(){let n=$('apptName').value.trim(),d=$('apptDate').value,t=$('apptType').value;if(!n||!d){alert("أدخل اسم الزبون والتاريخ");return}let a=load("walow_appts");a.unshift({n:n,d:d,t:t});save("walow_appts",a);renderAppts();updateStats()}
+function renderAppts(){let a=load("walow_appts");$('apptList').innerHTML=a.length?a.map((x,i)=>"<div><b>"+x.n+"</b> - "+x.t+" - 📅 "+x.d+" <button class='btn btn-danger' style='width:auto;padding:6px 10px' onclick='delAppt("+i+")'>حذف</button></div>").join(""):"<div>لا توجد مواعيد.</div>"}
+function delAppt(i){let a=load("walow_appts");a.splice(i,1);save("walow_appts",a);renderAppts();updateStats()}
+function clearAppts(){save("walow_appts",[]);renderAppts();updateStats()}
+function checkOil(){let km=Number($('oilKm').value||0),type=$('oilType').value;let limit=type.includes("10000")?10000:type.includes("7000")?7000:5000;let b=$('oilBox');b.style.display='block';if(!km){b.textContent="أدخل كم كيلومتر مشيت بعد التبديل.";return}let left=limit-km;if(left<=0)b.textContent="🚨 حان وقت تبديل الزيت الآن!";else if(left<=1000)b.textContent="⚠️ بقي لك "+left+" كم فقط.";else b.textContent="✅ الزيت جيد. بقي لك "+left+" كم.";}
+function addPart(){let n=$('partName').value.trim(),q=Number($('partQty').value||0),p=Number($('partPrice').value||0);if(!n){alert("أدخل اسم القطعة");return}let a=load("walow_parts");a.unshift({n:n,q:q,p:p});save("walow_parts",a);$('partName').value="";$('partQty').value="";$('partPrice').value="";renderParts();updateStats()}
+function renderParts(){let a=load("walow_parts");$('partList').innerHTML=a.length?a.map((x,i)=>"<div><span><b>"+x.n+"</b> - الكمية: <span class='"+(x.q<=2?"low":"ok")+"'>"+x.q+"</span> - "+fmt(x.p)+"</span><span><button class='btn btn-con' style='width:auto;padding:6px 10px' onclick='usePart("+i+")'>-1 بيع</button> <button class='btn btn-danger' style='width:auto;padding:6px 10px' onclick='delPart("+i+")'>حذف</button></span></div>").join(""):"<div>المخزون فارغ.</div>"}
+function usePart(i){let a=load("walow_parts");if(a[i].q>0)a[i].q--;save("walow_parts",a);renderParts();updateStats()}
+function delPart(i){let a=load("walow_parts");a.splice(i,1);save("walow_parts",a);renderParts();updateStats()}
+function clearParts(){save("walow_parts",[]);renderParts();updateStats()}
+function shareInvoice(){let t="🧾 فاتورة "+$('shopName').value+"\nالزبون: "+$('invCustomer').value+"\n"+$('invItems').value+"\nالمجموع: "+fmt(Number($('invTotal').value||0))+"\n"+$('invNote').value;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function updateStats(){let c=load("walow_customers"),h=load("walow_v3"),ap=load("walow_appts"),pa=load("walow_parts");$('statCustomers').textContent=c.length;$('statChecks').textContent=h.length;$('statAppts').textContent=ap.length;$('statLow').textContent=pa.filter(x=>x.q<=2).length;$('todayNote').textContent="عندك "+c.length+" زبون و "+pa.length+" قطعة. طفلنا يكبر!";}
+
+// V4 - السوق والأسعار
+const MARKET={
+spark:{name:"بلكات - 4 قطع",orig:45000,comm:20000,advice:"اشتر الأصلي NGK أو Denso."},
+airfilter:{name:"فلتر هواء",orig:25000,comm:10000,advice:"التجاري يكفي إذا بدلته كل 10000 كم."},
+oilfilter:{name:"فلتر زيت + زيت 4 لتر",orig:75000,comm:40000,advice:"لا تبخل بالزيت."},
+belt:{name:"قشاط",orig:60000,comm:25000,advice:"اشتر الأصلي دائما."},
+battery:{name:"بطارية 70 أمبير",orig:175000,comm:120000,advice:"الأصلي يعيش 3 سنوات."},
+alternator:{name:"دينامو",orig:350000,comm:180000,advice:"افحص الفحمات أولا."},
+fuelpump:{name:"مضخة وقود",orig:250000,comm:120000,advice:"لا تمش والبنزين قليل."},
+crank:{name:"حساس كرنك",orig:85000,comm:35000,advice:"اشتر الأصلي."},
+maf:{name:"حساس هواء MAF",orig:180000,comm:70000,advice:"نظف الأصلي أولا."},
+oxygen:{name:"حساس أكسجين",orig:150000,comm:60000,advice:"الأصلي أفضل."},
+catalytic:{name:"دبة تلوث",orig:750000,comm:300000,advice:"لا تغير الدبة قبل فحص حساس الأكسجين."},
+brake:{name:"بريكات أمامية",orig:120000,comm:55000,advice:"الفرامل ليست مكان التوفير."},
+coil:{name:"كويل واحد",orig:95000,comm:40000,advice:"بدل مكان الكويل أولا."},
+waterpump:{name:"طرمبة ماء",orig:140000,comm:60000,advice:"بدلها مع القشاط معا."},
+thermostat:{name:"ثرموستات",orig:45000,comm:15000,advice:"الأصلي أفضل."}
+};
+const CARS={
+kia:"كيا سورنتو / سبورتاج:\nالأعطال: حساس كرنك، قشاط، بلكات.",
+hyundai:"【entity-هيونداي¦canonical_name=هيونداي】 توسان / إلنترا:\nالأعطال: حساس هواء، دبة تلوث P0420.",
+toyota:"【entity-تويوتا¦canonical_name=تويوتا】 كورولا / كامري:\nالأعطال: قليلة جدا.",
+nissan:"نيسان سنترا / التيما:\nالأعطال: كير CVT.",
+chevrolet:"شفروليه ماليبو / كروز:\nالأعطال: ثرموستات، طرمبة ماء.",
+ford:"فورد فيوجن:\nالأعطال: بطارية، دينامو."
+};
+function showMarket(){let m=MARKET[$('marketSelect').value];let b=$('marketBox');b.style.display='block';b.textContent="🛒 "+m.name+"\n✅ الأصلي: "+fmt(m.orig)+"\n🔶 التجاري: "+fmt(m.comm)+"\n💰 الفرق: "+fmt(m.orig-m.comm)+"\n\n💡 نصيحة: "+m.advice;}
+function calcProfit(){let buy=Number($('buyPrice').value||0),sell=Number($('sellPrice').value||0),lab=Number($('laborProfit').value||0);let b=$('profitBox');b.style.display='block';if(!buy&&!sell){b.textContent="أدخل سعر الشراء والبيع.";return}let prof=(sell-buy)+lab;b.textContent="📊 الربح:\nربح القطعة: "+fmt(sell-buy)+"\nأجور اليد: "+fmt(lab)+"\n✅ الربح الكلي: "+fmt(prof)+"\nربح 5 سيارات: "+fmt(prof*5);}
+function showCarInfo(){let b=$('carInfoBox');b.style.display='block';b.textContent=CARS[$('carModelSelect').value];}
+let qc=["P0300","P0171","C0035","C0110","B0001","U0100","P0562","P0087"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
+renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);
+</script>
+</body>
+</html>
