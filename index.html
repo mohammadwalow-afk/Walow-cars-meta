@@ -300,8 +300,22 @@ function calcProfit(){let buy=Number($('buyPrice').value||0),sell=Number($('sell
 function showCarInfo(){let b=$('carInfoBox');b.style.display='block';b.textContent=CARS[$('carModelSelect').value];}
 let qc=["P0300","P0171","C0035","C0110","B0001","U0100","P0562","P0087"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
 renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);// V5 - Pro Max
+let darkMode = true;
 function toggleMode(){
-  alert("تم تبديل الوضع الليلي والنهاري");
+  darkMode = !darkMode;
+  let cards = document.querySelectorAll('.card');
+  let inputs = document.querySelectorAll('input, select');
+  if(darkMode){
+    document.body.style.background = "#050a14";
+    document.body.style.color = "#f1f5f9";
+    cards.forEach(c=>{c.style.background="#0f172a"; c.style.color="#f1f5f9"; c.style.borderColor="#1e293b"});
+    inputs.forEach(i=>{i.style.background="#0f172a"; i.style.color="#f1f5f9"});
+  } else {
+    document.body.style.background = "#f1f5f9";
+    document.body.style.color = "#111827";
+    cards.forEach(c=>{c.style.background="#ffffff"; c.style.color="#111827"; c.style.borderColor="#e5e7eb"});
+    inputs.forEach(i=>{i.style.background="#ffffff"; i.style.color="#111827"});
+  }
 }
 function backupData(){
   alert("تم حفظ النسخة الاحتياطية");
