@@ -318,7 +318,19 @@ function toggleMode(){
   });
 }
 function backupData(){
-  alert("تم حفظ النسخة الاحتياطية");
+  let customers = localStorage.getItem("walow_customers") || "[]";
+  let checks = localStorage.getItem("walow_v3") || "[]";
+  let appts = localStorage.getItem("walow_appts") || "[]";
+  let parts = localStorage.getItem("walow_parts") || "[]";
+  let text = "نسخة احتياطية Walow Pro Ultra - " + new Date().toLocaleString('ar-IQ') + "\n\nالزبائن:\n" + customers + "\n\nالفحوصات:\n" + checks + "\n\nالمواعيد:\n" + appts + "\n\nالقطع:\n" + parts;
+  let blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "walow-backup.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  alert("تم تحميل النسخة الاحتياطية. ستجد ملف walow-backup.txt في التنزيلات.");
 }
 function voiceSearch(){
   alert("قل الكود هكذا: بي صفر ثلاثة صفر صفر");
