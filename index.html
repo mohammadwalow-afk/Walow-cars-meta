@@ -1,4 +1,4 @@
-ثثم<!DOCTYPE html>
+قمثثم<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -303,19 +303,19 @@ renderHistory();renderCustomers();renderAppts();renderParts();updateStats();upda
 let darkMode = true;
 function toggleMode(){
   darkMode = !darkMode;
-  let cards = document.querySelectorAll('.card');
-  let inputs = document.querySelectorAll('input, select');
-  if(darkMode){
-    document.body.style.background = "#050a14";
-    document.body.style.color = "#f1f5f9";
-    cards.forEach(c=>{c.style.background="#0f172a"; c.style.color="#f1f5f9"; c.style.borderColor="#1e293b"});
-    inputs.forEach(i=>{i.style.background="#0f172a"; i.style.color="#f1f5f9"});
-  } else {
-    document.body.style.background = "#f1f5f9";
-    document.body.style.color = "#111827";
-    cards.forEach(c=>{c.style.background="#ffffff"; c.style.color="#111827"; c.style.borderColor="#e5e7eb"});
-    inputs.forEach(i=>{i.style.background="#ffffff"; i.style.color="#111827"});
-  }
+  let bg = darkMode ? "#050a14" : "#f1f5f9";
+  let cardBg = darkMode ? "#0f172a" : "#ffffff";
+  let txt = darkMode ? "#f1f5f9" : "#111827";
+  document.body.setAttribute("style", "background:" + bg + " !important; color:" + txt + " !important");
+  document.querySelectorAll('.card').forEach(c=>{
+    c.setAttribute("style", "background:" + cardBg + " !important; color:" + txt + " !important; border-color:" + (darkMode ? "#1e293b" : "#e5e7eb") + " !important");
+  });
+  document.querySelectorAll('input, select, textarea').forEach(i=>{
+    i.setAttribute("style", "background:" + cardBg + " !important; color:" + txt + " !important");
+  });
+  document.querySelectorAll('h1, h2, h3, .title, label, .note').forEach(e=>{
+    e.setAttribute("style", "color:" + txt + " !important");
+  });
 }
 function backupData(){
   alert("تم حفظ النسخة الاحتياطية");
