@@ -1,4 +1,8 @@
-<script src="app.js"></script>
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-</script>
+const CACHE = "walow-v1";
+const FILES = ["./", "./index.html", "./app.js", "./icon-192.png"];
+self.addEventListener("install", function(e){
+  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }));
+});
+self.addEventListener("fetch", function(e){
+  e.respondWith(caches.match(e.request).then(function(r){ return r || fetch(e.request); }));
+});
