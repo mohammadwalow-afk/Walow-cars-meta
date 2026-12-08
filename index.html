@@ -300,7 +300,7 @@ function calcProfit(){let buy=Number($('buyPrice').value||0),sell=Number($('sell
 function showCarInfo(){let b=$('carInfoBox');b.style.display='block';b.textContent=CARS[$('carModelSelect').value];}
 let qc=["P0300","P0171","C0035","C0110","B0001","U0100","P0562","P0087"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
 renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);// V5 - Pro Max
-let darkMode = true;
+ darkMode = true;
 function toggleMode(){
   darkMode = !darkMode;
   let bg = darkMode ? "#050a14" : "#f1f5f9";
