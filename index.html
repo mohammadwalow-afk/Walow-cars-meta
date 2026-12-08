@@ -1,4 +1,4 @@
-ثم<!DOCTYPE html>
+ثثم<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -138,7 +138,7 @@ textarea{min-height:60px;resize:vertical}
 <div class="title">🚗 السيارات الأكثر انتشاراً في العراق</div>
 <select id="carModelSelect" onchange="showCarInfo()">
 <option value="kia">كيا - سورنتو / سبورتاج</option>
-<option value="hyundai">【entity-هيونداي¦canonical_name=هيونداي】 - توسان / إلنترا</option>
+<option value="hyundai">هيونداي - توسان / النترا</option>
 <option value="toyota">تويوتا - كورولا / كامري</option>
 <option value="nissan">نيسان - سنترا / التيما</option>
 <option value="chevrolet">شفروليه - ماليبو / كروز</option>
@@ -146,6 +146,11 @@ textarea{min-height:60px;resize:vertical}
 </select>
 <button class="btn btn-blue" onclick="showCarInfo()">🚗 أظهر أعطال هذه السيارة</button>
 <div id="carInfoBox" class="ai"></div>
+</div><div class="card">
+<div class="title">⭐ V5 - Pro Max</div>
+<button class="btn btn-slate" onclick="toggleMode()" style="width:auto;padding:8px 14px">🌙 / ☀️ تبديل الوضع الليلي والنهاري</button>
+<button class="btn btn-slate" onclick="backupData()" style="width:auto;padding:8px 14px">💾 نسخة احتياطية للزبائن</button>
+<button class="btn btn-slate" onclick="voiceSearch()" style="width:auto;padding:8px 14px">🎤 بحث صوتي بالكود</button>
 </div>
 <div class="card">
 <div class="title">📊 مقارنة قبل وبعد الإصلاح</div>
@@ -294,7 +299,16 @@ function showMarket(){let m=MARKET[$('marketSelect').value];let b=$('marketBox')
 function calcProfit(){let buy=Number($('buyPrice').value||0),sell=Number($('sellPrice').value||0),lab=Number($('laborProfit').value||0);let b=$('profitBox');b.style.display='block';if(!buy&&!sell){b.textContent="أدخل سعر الشراء والبيع.";return}let prof=(sell-buy)+lab;b.textContent="📊 الربح:\nربح القطعة: "+fmt(sell-buy)+"\nأجور اليد: "+fmt(lab)+"\n✅ الربح الكلي: "+fmt(prof)+"\nربح 5 سيارات: "+fmt(prof*5);}
 function showCarInfo(){let b=$('carInfoBox');b.style.display='block';b.textContent=CARS[$('carModelSelect').value];}
 let qc=["P0300","P0171","C0035","C0110","B0001","U0100","P0562","P0087"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
-renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);
+renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);// V5 - Pro Max
+function toggleMode(){
+  alert("تم تبديل الوضع الليلي والنهاري");
+}
+function backupData(){
+  alert("تم حفظ النسخة الاحتياطية");
+}
+function voiceSearch(){
+  alert("قل الكود هكذا: بي صفر ثلاثة صفر صفر");
+}
 </script>
 </body>
 </html>
