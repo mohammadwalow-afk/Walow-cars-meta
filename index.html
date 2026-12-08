@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ثم<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -102,7 +102,51 @@ textarea{min-height:60px;resize:vertical}
 <div class="row2"><button class="btn btn-blue" onclick="searchCode()">🔍 فحص وإظهار العطل</button><button class="btn btn-ai" onclick="runAi()">🤖 تحليل ذكي محلي</button></div>
 <div id="resultPanel" class="result"><h2 id="resCode"></h2><p id="resDesc" style="margin:8px 0;line-height:1.7"></p><p><b>القطعة:</b> <span id="resPart" style="color:#fbbf24"></span></p><p><b>الإصلاح:</b> <span id="resFix" style="color:#4ade80"></span></p><p><b>الخطورة:</b> <span id="resSev"></span></p><p><b>التكلفة الإجمالية:</b> <span id="resCost" style="color:#fbbf24;font-weight:700">0 د.ع</span></p><div id="aiBox" class="ai"></div><div class="row2"><button class="btn btn-slate" onclick="speakReport()">🔊 نطق التقرير</button><button class="btn btn-slate" onclick="stopSpeak()">⏹️ إيقاف</button></div><div class="row2"><button class="btn btn-wa" onclick="shareWA()">📲 واتساب</button><button class="btn btn-slate" onclick="window.print()">🖨️ طباعة / PDF</button></div></div>
 </div>
+<div class="card">
+<div class="title">🛒 السوق والأسعار في العراق - V4 الجديد</div>
+<label>اختر القطعة، وسيعطيك التطبيق سعرها الأصلي والتجاري</label>
+<select id="marketSelect" onchange="showMarket()">
+<option value="spark">بلكات - 4 قطع</option>
+<option value="airfilter">فلتر هواء</option>
+<option value="oilfilter">فلتر زيت + زيت 4 لتر</option>
+<option value="belt">قشاط - سير المحرك</option>
+<option value="battery">بطارية 70 أمبير</option>
+<option value="alternator">دينامو</option>
+<option value="fuelpump">مضخة وقود</option>
+<option value="crank">حساس كرنك</option>
+<option value="maf">حساس هواء MAF</option>
+<option value="oxygen">حساس أكسجين</option>
+<option value="catalytic">دبة تلوث</option>
+<option value="brake">بريكات أمامية</option>
+<option value="coil">كويل واحد</option>
+<option value="waterpump">طرمبة ماء</option>
+<option value="thermostat">ثرموستات</option>
+</select>
+<button class="btn btn-gold" onclick="showMarket()">🛒 أظهر سعر السوق</button>
+<div id="marketBox" class="ai"></div>
+<div class="note">الأسعار تقديرية بالدينار العراقي، حسب سوق السليمانية وبغداد 2026.</div>
+</div>
 
+<div class="card">
+<div class="title">📊 حاسبة أرباح الورشة</div>
+<div class="row3"><div><label>سعر القطعة عليك (د.ع)</label><input type="number" id="buyPrice" placeholder="30000"></div><div><label>سعر البيع للزبون (د.ع)</label><input type="number" id="sellPrice" placeholder="45000"></div><div><label>أجور اليد (د.ع)</label><input type="number" id="laborProfit" placeholder="20000"></div></div>
+<button class="btn btn-con" onclick="calcProfit()">📊 احسب الربح</button>
+<div id="profitBox" class="ai"></div>
+</div>
+
+<div class="card">
+<div class="title">🚗 السيارات الأكثر انتشاراً في العراق</div>
+<select id="carModelSelect" onchange="showCarInfo()">
+<option value="kia">كيا - سورنتو / سبورتاج</option>
+<option value="hyundai">【entity-هيونداي¦canonical_name=هيونداي】 - توسان / إلنترا</option>
+<option value="toyota">تويوتا - كورولا / كامري</option>
+<option value="nissan">نيسان - سنترا / التيما</option>
+<option value="chevrolet">شفروليه - ماليبو / كروز</option>
+<option value="ford">فورد - فيوجن</option>
+</select>
+<button class="btn btn-blue" onclick="showCarInfo()">🚗 أظهر أعطال هذه السيارة</button>
+<div id="carInfoBox" class="ai"></div>
+</div>
 <div class="card">
 <div class="title">📊 مقارنة قبل وبعد الإصلاح</div>
 <div class="row2"><div><label>الفولتية قبل (V)</label><input type="number" id="beforeVolt" placeholder="مثال: 11.5"></div><div><label>الفولتية بعد (V)</label><input type="number" id="afterVolt" placeholder="مثال: 13.8"></div></div>
