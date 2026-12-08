@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Mohammad Walow - Walow AI Code">
 <meta name="theme-color" content="#050a14">
-<title>Walow Pro Ultra V2 - فحص بدون جهاز - محمد ولو</title>
+<title>Walow Pro Ultra V3 - إدارة الورشة - محمد ولو</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#050a14;color:#f1f5f9;padding:14px;min-height:100vh}
-.container{max-width:920px;margin:0 auto;background:#0f192c;border:1px solid #233554;border-radius:18px;padding:20px;box-shadow:0 18px 42px rgba(0,0,0,.6)}
+.container{max-width:960px;margin:0 auto;background:#0f192c;border:1px solid #233554;border-radius:18px;padding:20px;box-shadow:0 18px 42px rgba(0,0,0,.6)}
 .header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#070e1c,#11203d);border:1px solid #f59e0b;border-radius:14px;padding:16px;margin-bottom:16px}
 .header h1{font-size:21px;color:#fbbf24}
 .header p{font-size:13px;color:#cbd5e1}
 .badge{background:rgba(245,158,11,.16);border:1px solid #fbbf24;color:#fbbf24;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
-.cover{width:100%;border-radius:14px;border:1px solid #233554;margin-bottom:14px;max-height:320px;object-fit:cover;display:block}
+.cover{width:100%;border-radius:14px;border:1px solid #233554;margin-bottom:14px;max-height:300px;object-fit:cover;display:block}
 .card{background:#091120;border:1px solid #1e2f4d;border-radius:14px;padding:14px;margin-bottom:14px}
 .title{font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:10px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e2e8f0}
 select,input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#060b16;color:#fff;font-size:14px;outline:none;margin-bottom:10px}
-textarea{min-height:70px;resize:vertical}
+textarea{min-height:60px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:650px){.row2,.row3{grid-template-columns:1fr}}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:650px){.row2,.row3,.row4{grid-template-columns:1fr}}
 .vbox{background:#060c18;border:1px solid #243658;border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}
-.vbox img{width:100%;max-height:360px;object-fit:contain;border-radius:8px}
+.vbox img{width:100%;max-height:340px;object-fit:contain;border-radius:8px}
 .cap{margin-top:8px;color:#38bdf8;font-weight:700;font-size:13px}
 .cap2{margin-top:8px;color:#fbbf24;font-weight:700;font-size:13px}
 .btn{width:100%;padding:11px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
@@ -35,6 +36,7 @@ textarea{min-height:70px;resize:vertical}
 .btn-slate{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
 .btn-wa{background:#16a34a;color:#fff}
 .btn-danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid #ef4444}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#090d16}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{background:#172338;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 .tele{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
@@ -48,16 +50,22 @@ textarea{min-height:70px;resize:vertical}
 .note{font-size:12px;color:#94a3b8;margin-top:6px;line-height:1.6}
 .hist{margin-top:10px;display:grid;gap:8px}
 .hist div{background:#060b16;border:1px solid #233554;border-radius:10px;padding:10px;font-size:13px}
+.inv{margin-top:10px;display:grid;gap:8px}
+.inv div{background:#060b16;border:1px solid #233554;border-radius:10px;padding:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .footer{margin-top:16px;text-align:center;font-size:12px;color:#94a3b8;border-top:1px solid #243658;padding-top:12px}
 .smallimg{width:100%;border-radius:12px;border:1px solid #233554;margin-top:8px}
 .ltr{direction:ltr}
+.low{color:#f87171;font-weight:700}
+.ok{color:#4ade80;font-weight:700}
 @media print{body{background:#fff;color:#000}.no-print,.btn,.chips{display:none!important}.container,.card,.result{background:#fff;color:#000;border-color:#ccc;box-shadow:none}}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="header"><div><h1>🚗 Walow Pro Ultra V2 - فحص بدون جهاز</h1><p>© محمد ولو - Walow AI Code - الدفعة الثانية V2</p></div><div class="badge">V2 - بدون جهاز</div></div>
+<div class="header"><div><h1>🚗 Walow Pro Ultra V3 - إدارة الورشة</h1><p>© محمد ولو - Walow AI Code - طفلنا يكبر - V3</p></div><div class="badge">V3 - الورشة الكاملة</div></div>
 <img src="workshop.jpg" class="cover" alt="ورشة" onerror="this.style.display='none'">
+
+<div class="card"><div class="title">📊 لوحة الورشة اليوم</div><div class="tele"><div class="stat"><span>زبائن اليوم</span><strong id="statCustomers">0</strong></div><div class="stat"><span>فحوصات اليوم</span><strong id="statChecks">0</strong></div><div class="stat"><span>مواعيد قادمة</span><strong id="statAppts">0</strong></div><div class="stat"><span>قطع ناقصة</span><strong id="statLow">0</strong></div></div><div id="todayNote" class="note"></div></div>
 
 <div class="card">
 <div class="title">🌐 اللغة ونوع المركبة</div>
@@ -77,30 +85,17 @@ textarea{min-height:70px;resize:vertical}
 
 <div class="card">
 <div class="title">🩺 الفحص بدون جهاز - اختر العرض</div>
-<label>ماذا تشتكي السيارة؟ اختر العرض، وسيعطيك التطبيق الاحتمال والفحص الرخيص أولاً</label>
-<select id="symptomSelect">
-<option value="no_start">السيارة لا تشتغل أبداً - تدق سلف ولا تشتغل</option>
-<option value="misfire">تقطيع ورجفة في المحرك - Misfire</option>
-<option value="fuel">صرف بنزين عالي جداً</option>
-<option value="overheat">حرارة ترتفع بسرعة</option>
-<option value="brake">فرامل ضعيفة / دواسة تنزل / صوت صفير</option>
-<option value="noise">صوت غريب: طقة / صفير / خشخشة</option>
-<option value="oil">لمبة الزيت مشتعلة / نقص زيت</option>
-<option value="battery">السيارة تطفأ فجأة / البطارية تنام</option>
-<option value="ac">تبريد ضعيف / المكيف لا يبرد</option>
-<option value="steering">الستيرن ثقيل / صوت عند اللف</option>
-</select>
+<select id="symptomSelect"><option value="no_start">السيارة لا تشتغل أبداً - تدق سلف ولا تشتغل</option><option value="misfire">تقطيع ورجفة في المحرك - Misfire</option><option value="fuel">صرف بنزين عالي جداً</option><option value="overheat">حرارة ترتفع بسرعة</option><option value="brake">فرامل ضعيفة / دواسة تنزل / صوت صفير</option><option value="noise">صوت غريب: طقة / صفير / خشخشة</option><option value="oil">لمبة الزيت مشتعلة / نقص زيت</option><option value="battery">السيارة تطفأ فجأة / البطارية تنام</option><option value="ac">تبريد ضعيف / المكيف لا يبرد</option><option value="steering">الستيرن ثقيل / صوت عند اللف</option></select>
 <button class="btn btn-ai" onclick="diagnoseSymptom()">🩺 شخّص بدون جهاز</button>
 <div id="symptomBox" class="ai"></div>
 <label style="margin-top:12px">اكتب وصف الصوت أو العرض بكلماتك:</label>
-<textarea id="soundInput" placeholder="مثال: أسمع طقة عند اللف يمين، أو صفير عند الدعس على الفرامل، أو خشخشة عند التشغيل الصباحي..."></textarea>
+<textarea id="soundInput" placeholder="مثال: أسمع طقة عند اللف يمين، أو صفير عند الدعس على الفرامل..."></textarea>
 <button class="btn btn-blue" onclick="diagnoseSound()">🔊 تشخيص بالصوت والوصف</button>
 <div id="soundBox" class="ai"></div>
 </div>
 
 <div class="card">
 <div class="title">2. رمز العطل - P و C و B و U - والتكلفة بالدينار العراقي</div>
-<label>أدخل رمز العطل (مثال: P0300 / C0035 / B0001 / U0100)</label>
 <input id="codeInput" class="ltr" placeholder="P0300 / C0035 / B0001 / U0100 ..." onkeydown="if(event.key==='Enter') searchCode()">
 <div class="chips" id="quickChips"></div>
 <div class="row2"><div><label>تكلفة القطع (د.ع)</label><input type="number" id="partsCost" value="0" min="0" oninput="refreshCost()"></div><div><label>أجور اليد (د.ع)</label><input type="number" id="laborCost" value="0" min="0" oninput="refreshCost()"></div></div>
@@ -112,58 +107,86 @@ textarea{min-height:70px;resize:vertical}
 <div class="title">📊 مقارنة قبل وبعد الإصلاح</div>
 <div class="row2"><div><label>الفولتية قبل (V)</label><input type="number" id="beforeVolt" placeholder="مثال: 11.5"></div><div><label>الفولتية بعد (V)</label><input type="number" id="afterVolt" placeholder="مثال: 13.8"></div></div>
 <div class="row2"><div><label>الحرارة قبل (°C)</label><input type="number" id="beforeTemp" placeholder="مثال: 115"></div><div><label>الحرارة بعد (°C)</label><input type="number" id="afterTemp" placeholder="مثال: 90"></div></div>
-<div class="row2"><div><label>RPM قبل</label><input type="number" id="beforeRpm" placeholder="مثال: 3500"></div><div><label>RPM بعد</label><input type="number" id="afterRpm" placeholder="مثال: 750"></div></div>
 <button class="btn btn-con" onclick="compareRepair()">📊 احسب الفرق قبل / بعد</button>
 <div id="compareBox" class="ai"></div>
 </div>
 
+<div class="card">
+<div class="title">👥 سجل الزبائن - طفلنا يعرف زبائنه</div>
+<div class="row3"><input id="custName" placeholder="اسم الزبون"><input id="custPhone" placeholder="رقم الهاتف - مثال: 0770..."><input id="custCar" placeholder="سيارته - مثال: كيا سورنتو 2019"></div>
+<button class="btn btn-gold" onclick="addCustomer()">➕ إضافة زبون</button>
+<div id="customerList" class="hist"></div>
+<button class="btn btn-danger" onclick="clearCustomers()">🗑️ مسح الزبائن</button>
+</div>
+
+<div class="card">
+<div class="title">📅 مواعيد الصيانة القادمة</div>
+<div class="row3"><input id="apptName" placeholder="اسم الزبون"><input type="date" id="apptDate"><select id="apptType"><option>تبديل زيت</option><option>تبديل قشاط</option><option>فحص كامل</option><option>فرامل</option><option>تبريد</option><option>أخرى</option></select></div>
+<button class="btn btn-blue" onclick="addAppt()">📅 إضافة موعد</button>
+<div id="apptList" class="hist"></div>
+<button class="btn btn-danger" onclick="clearAppts()">🗑️ مسح المواعيد</button>
+</div>
+
+<div class="card">
+<div class="title">⏰ تنبيه تبديل الزيت والقشاط والفلتر</div>
+<label>تاريخ آخر تبديل زيت</label><input type="date" id="lastOilDate">
+<div class="row2"><div><label>كم كيلومتر مشيت بعد التبديل؟</label><input type="number" id="oilKm" placeholder="مثال: 4500"></div><div><label>نوع الزيت</label><select id="oilType"><option>زيت عادي - كل 5000 كم</option><option>زيت نصف تخليقي - كل 7000 كم</option><option>زيت تخليقي كامل - كل 10000 كم</option></select></div></div>
+<button class="btn btn-scan" onclick="checkOil()">⏰ هل حان وقت التبديل؟</button>
+<div id="oilBox" class="ai"></div>
+<div class="note">القاعدة الجنفاصية: الزيت العادي 5000 كم، النصف تخليقي 7000 كم، التخليقي الكامل 10000 كم. لا تنتظر حتى يصير الزيت أسود تماماً.</div>
+</div>
+
+<div class="card">
+<div class="title">📦 مخزون القطع - لا تقل للزبون لا يوجد</div>
+<div class="row3"><input id="partName" placeholder="اسم القطعة - مثال: بلك NGK"><input type="number" id="partQty" placeholder="الكمية"><input type="number" id="partPrice" placeholder="السعر بالدينار"></div>
+<button class="btn btn-con" onclick="addPart()">➕ إضافة قطعة للمخزون</button>
+<div id="partList" class="inv"></div>
+<button class="btn btn-danger" onclick="clearParts()">🗑️ مسح المخزون</button>
+</div>
+
+<div class="card">
+<div class="title">🧾 فاتورة الورشة - جاهزة للطباعة والواتساب</div>
+<div class="row2"><div><label>اسم الورشة</label><input id="shopName" value="ورشة محمد ولو - Walow Pro Ultra"></div><div><label>اسم الزبون للفاتورة</label><input id="invCustomer" placeholder="اسم الزبون"></div></div>
+<textarea id="invItems" placeholder="اكتب القطع: مثال: بلكات 4 قطع - 25000 د.ع / فلتر هواء - 15000 د.ع / أجور يد - 20000 د.ع"></textarea>
+<div class="row2"><div><label>المجموع بالدينار</label><input type="number" id="invTotal" placeholder="مثال: 60000"></div><div><label>ملاحظة</label><input id="invNote" placeholder="مثال: ضمان 3 أشهر"></div></div>
+<div class="row2"><button class="btn btn-wa" onclick="shareInvoice()">📲 إرسال الفاتورة واتساب</button><button class="btn btn-slate" onclick="window.print()">🖨️ طباعة الفاتورة</button></div>
+</div>
+
 <div class="card"><div class="title">3. سجل فحوصات الورشة</div><div id="historyList" class="hist"></div><button class="btn btn-danger" onclick="clearHistory()">🗑️ مسح السجل</button></div>
-<div class="footer">© محمد ولو - Walow Pro Ultra V2 - فحص بدون جهاز - الأسعار بالدينار العراقي</div>
+<div class="footer">© محمد ولو - Walow Pro Ultra V3 - إدارة الورشة - طفلنا يكبر - الأسعار بالدينار العراقي</div>
 </div>
 
 <script>
 const IMG={sedan:"sedan.jpg",suv:"suv.jpg",pickup:"pickup.jpg",truck:"truck.jpg",ev:"ev.jpg",bus:"bus.jpg",moto:"moto.jpg",battery:"battery.jpg",cooling:"cooling.jpg",oil:"oil.jpg",sensors:"sensors.jpg",brakes:"brakes.jpg",fuel:"fuel.jpg",fuelpump:"fuelpump.jpg",ignition:"ignition.jpg",dashboard:"dashboard.jpg",parts:"parts.jpg",workshop:"workshop.jpg",obdPort:"obd-port.jpg",engine:"engine.jpg",telemetry:"telemetry.jpg"};
 const DTC={
-"P0101":{desc:"حساس تدفق الهواء MAF - قراءة خارج النطاق. يسبب صرف وقود وضعف عزم.",part:"حساس الهواء MAF / MAP",fix:"نظف الحساس بسائل خاص، افحص الفلتر والخراطيم، ثم استبدل الحساس إذا بقي الكود.",sev:"متوسطة"},
-"P0118":{desc:"حساس حرارة سائل التبريد - إشارة عالية. غالبا سلك مفصول أو حساس تالف.",part:"حساس حرارة سائل التبريد ECT",fix:"افحص الفيشة والأسلاك، قارن القراءة بمقياس حرارة حقيقي قبل تغيير أي قطعة.",sev:"عالية - لا تمش بالسيارة إذا ارتفعت الحرارة"},
-"P0171":{desc:"النظام فقير Bank 1 - هواء زائد أو وقود قليل. ليس حساس أكسجين وحده.",part:"منظومة الوقود والهواء",fix:"افحص تسرب الهواء، فلتر الوقود، البخاخات، وحساس الهواء.",sev:"متوسطة"},
-"P0300":{desc:"تقطيع عشوائي في عدة أسطوانات - Misfire عام.",part:"البلكات / الكويلات / البخاخات",fix:"افحص البلكات والكويلات أولا، ثم ضغط الوقود والبخاخات.",sev:"عالية"},
-"P0335":{desc:"حساس الكرنك - لا توجد إشارة أو إشارة متقطعة.",part:"حساس الكرنك CKP",fix:"افحص الفيشة والأسلاك والحساس، وتأكد من تثبيته.",sev:"عالية - قد تنطفئ السيارة فجأة"},
-"P0420":{desc:"كفاءة دبة التلوث Catalytic منخفضة - شائع بسبب البنزين.",part:"دبة التلوث + حساس الأكسجين",fix:"افحص حساس الأكسجين أولا، لا تغير الدبة قبل التأكد.",sev:"متوسطة"},
-"P0505":{desc:"مشكلة في التحكم بالهواء الخامل IAC - تذبذب RPM.",part:"صمام الهواء الخامل IAC",fix:"نظف بوابة الهواء والصمام، افحص تسرب الهواء.",sev:"متوسطة"},
-"P0562":{desc:"فولتية النظام منخفضة - البطارية أو الدينامو.",part:"البطارية / الدينامو",fix:"قس الفولتية: يجب أن تكون 13.8 فولت والمحرك شغال. افحص القشاط والتوصيلات.",sev:"متوسطة"},
-"P0087":{desc:"ضغط الوقود منخفض - مضخة ضعيفة أو فلتر مسدود.",part:"مضخة الوقود / فلتر الوقود",fix:"قس ضغط الوقود، افحص الفلتر والمضخة.",sev:"عالية"},
-"P0520":{desc:"حساس ضغط الزيت - قراءة غير صحيحة.",part:"حساس ضغط الزيت",fix:"افحص مستوى الزيت والفيشة قبل تغيير الحساس.",sev:"عالية - لا تمش إذا كانت لمبة الزيت مشتعلة"},
-"C0035":{desc:"حساس سرعة العجلة الأمامية اليسرى - إشارة ABS غير صحيحة.",part:"حساس ABS أمامي يسار",fix:"نظف الحساس والحلقة المسننة، افحص الأسلاك، ثم استبدل الحساس.",sev:"متوسطة - الفرامل العادية تعمل، لكن ABS قد لا يعمل"},
-"C0040":{desc:"حساس سرعة العجلة الأمامية اليمنى - إشارة ABS.",part:"حساس ABS أمامي يمين",fix:"نظف الحساس والحلقة المسننة، افحص الأسلاك.",sev:"متوسطة"},
-"C0050":{desc:"حساس سرعة العجلة الخلفية اليمنى - إشارة ABS.",part:"حساس ABS خلفي يمين",fix:"نظف الحساس، افحص الأسلاك والفيشة.",sev:"متوسطة"},
-"C0110":{desc:"مضخة ABS - عطل في مضخة نظام منع انغلاق الفرامل.",part:"مضخة ABS",fix:"افحص الفيوز والفيشة والتوصيلات أولا، لا تغير المضخة قبل فحص الكهرباء.",sev:"عالية - افحص الفرامل فورا"},
-"B0001":{desc:"وسادة هوائية السائق - مقاومة عالية / دائرة مفتوحة.",part:"وسادة هوائية السائق + شريط الستيرن",fix:"لا تفك الوسادة بنفسك، افحص الفيشة تحت الكرسي وشريط الستيرن عند فني مختص.",sev:"عالية - نظام الأمان"},
-"B0020":{desc:"وسادة هوائية الراكب - دائرة مفتوحة.",part:"وسادة هوائية الراكب",fix:"افحص الفيشة والتوصيلات عند فني مختص.",sev:"عالية"},
-"B1000":{desc:"وحدة التحكم بالوسائد الهوائية - عطل داخلي.",part:"وحدة Airbag ECU",fix:"افحص الفيوزات والتوصيلات، ثم افحص الوحدة عند مختص.",sev:"عالية"},
-"U0100":{desc:"انقطاع الاتصال مع كمبيوتر المحرك ECU - فقدان الاتصال.",part:"شبكة 【entity-CAN¦canonical_name=CAN】 + كمبيوتر المحرك",fix:"افحص الفيوزات والفيشة الرئيسية وشبكة 【entity-CAN¦canonical_name=CAN】، افحص البطارية أولا، لأن ضعف الفولتية يسبب هذا الكود.",sev:"عالية"},
-"U0121":{desc:"انقطاع الاتصال مع وحدة ABS.",part:"شبكة CAN + وحدة ABS",fix:"افحص الفيوزات والفيشة الخاصة بوحدة ABS.",sev:"عالية"},
-"U0155":{desc:"انقطاع الاتصال مع لوحة العدادات.",part:"شبكة CAN + لوحة العدادات",fix:"افحص الفيوزات والتوصيلات خلف الطبلون.",sev:"متوسطة"}
+"P0101":{desc:"حساس تدفق الهواء MAF - قراءة خارج النطاق.",part:"حساس الهواء MAF / MAP",fix:"نظف الحساس، افحص الفلتر والخراطيم.",sev:"متوسطة"},
+"P0118":{desc:"حساس حرارة سائل التبريد - إشارة عالية.",part:"حساس حرارة ECT",fix:"افحص الفيشة والأسلاك.",sev:"عالية"},
+"P0171":{desc:"النظام فقير Bank 1 - هواء زائد أو وقود قليل.",part:"منظومة الوقود والهواء",fix:"افحص تسرب الهواء، فلتر الوقود، البخاخات.",sev:"متوسطة"},
+"P0300":{desc:"تقطيع عشوائي في عدة أسطوانات.",part:"البلكات / الكويلات / البخاخات",fix:"افحص البلكات والكويلات أولا.",sev:"عالية"},
+"P0335":{desc:"حساس الكرنك - لا توجد إشارة.",part:"حساس الكرنك CKP",fix:"افحص الفيشة والأسلاك والحساس.",sev:"عالية"},
+"P0420":{desc:"كفاءة دبة التلوث منخفضة.",part:"دبة التلوث + حساس الأكسجين",fix:"افحص حساس الأكسجين أولا.",sev:"متوسطة"},
+"P0505":{desc:"مشكلة في التحكم بالهواء الخامل IAC.",part:"صمام IAC",fix:"نظف بوابة الهواء والصمام.",sev:"متوسطة"},
+"P0562":{desc:"فولتية النظام منخفضة - البطارية أو الدينامو.",part:"البطارية / الدينامو",fix:"قس الفولتية: يجب أن تكون 13.8 والمحرك شغال.",sev:"متوسطة"},
+"P0087":{desc:"ضغط الوقود منخفض.",part:"مضخة الوقود / فلتر الوقود",fix:"قس ضغط الوقود، افحص الفلتر والمضخة.",sev:"عالية"},
+"P0520":{desc:"حساس ضغط الزيت - قراءة غير صحيحة.",part:"حساس ضغط الزيت",fix:"افحص مستوى الزيت والفيشة.",sev:"عالية"},
+"C0035":{desc:"حساس سرعة العجلة الأمامية اليسرى - ABS.",part:"حساس ABS أمامي يسار",fix:"نظف الحساس والحلقة المسننة.",sev:"متوسطة"},
+"C0040":{desc:"حساس سرعة العجلة الأمامية اليمنى - ABS.",part:"حساس ABS أمامي يمين",fix:"نظف الحساس.",sev:"متوسطة"},
+"C0050":{desc:"حساس سرعة العجلة الخلفية اليمنى - ABS.",part:"حساس ABS خلفي يمين",fix:"نظف الحساس.",sev:"متوسطة"},
+"C0110":{desc:"مضخة ABS - عطل في المضخة.",part:"مضخة ABS",fix:"افحص الفيوز والفيشة أولا.",sev:"عالية"},
+"B0001":{desc:"وسادة هوائية السائق - مقاومة عالية.",part:"وسادة السائق + شريط الستيرن",fix:"افحص عند فني مختص.",sev:"عالية"},
+"B0020":{desc:"وسادة هوائية الراكب - دائرة مفتوحة.",part:"وسادة الراكب",fix:"افحص عند فني مختص.",sev:"عالية"},
+"B1000":{desc:"وحدة الوسائد الهوائية - عطل داخلي.",part:"وحدة Airbag ECU",fix:"افحص الفيوزات.",sev:"عالية"},
+"U0100":{desc:"انقطاع الاتصال مع كمبيوتر المحرك ECU.",part:"شبكة CAN + كمبيوتر المحرك",fix:"افحص الفيوزات والبطارية أولا.",sev:"عالية"},
+"U0121":{desc:"انقطاع الاتصال مع وحدة ABS.",part:"شبكة CAN + وحدة ABS",fix:"افحص الفيوزات.",sev:"عالية"},
+"U0155":{desc:"انقطاع الاتصال مع لوحة العدادات.",part:"شبكة CAN + لوحة العدادات",fix:"افحص الفيوزات.",sev:"متوسطة"}
 };
-const SYM={
-no_start:"الاحتمال الأول: البطارية ضعيفة أو الدينامو لا يشحن.\nالاحتمال الثاني: حساس الكرنك لا يعطي إشارة.\nالفحص الرخيص أولا: شغل الأضواء، إذا ضعفت عند الدق، المشكلة بطارية. قس الفولتية: يجب أن تكون 12.6 والمحرك طافي، و 13.8 والمحرك شغال.\nلا تغير السلف قبل فحص البطارية والفيشة.",
-misfire:"الاحتمال الأول: بلكات أو كويلات.\nالاحتمال الثاني: بخاخات أو ضغط وقود.\nالفحص الرخيص أولا: افحص البلكات واحدا واحدا، نظفها، بدل مكان الكويل، إذا انتقل التقطيع مع الكويل، الكويل هو التالف.\nلا تغير كل البخاخات قبل فحص البلكات.",
-fuel:"الاحتمال الأول: حساس الهواء MAF متسخ أو حساس الأكسجين تالف.\nالاحتمال الثاني: فلتر هواء مسدود أو ضغط إطارات منخفض.\nالفحص الرخيص أولا: نظف فلتر الهواء، نظف حساس الهواء بسائل خاص، اضبط ضغط الإطارات.\nإذا بقي الصرف، افحص حساس الأكسجين.",
-overheat:"الاحتمال الأول: نقص ماء أو مروحة لا تعمل أو ثرموستات عالق.\nالاحتمال الثاني: حساس حرارة تالف يعطي قراءة خاطئة.\nالفحص الرخيص أولا: افحص مستوى الماء، افحص المروحة، افحص غطاء الراديتر.\nلا تمش بالسيارة إذا ارتفعت الحرارة فوق الأحمر، أطفئها فورا.",
-brake:"الاحتمال الأول: دسكات وبريكات مستهلكة.\nالاحتمال الثاني: نقص زيت فرامل أو هواء في المنظومة أو حساس ABS.\nالفحص الرخيص أولا: افحص مستوى زيت الفرامل، افحص البريكات، افحص الأسلاك.\nإذا كانت الدواسة تنزل للأسفل، لا تمش بالسيارة.",
-noise:"انظر إلى تشخيص الصوت في الأسفل، اكتب وصف الصوت بدقة: متى يظهر؟ عند اللف؟ عند الدعس؟ صباحا فقط؟",
-oil:"الاحتمال الأول: نقص زيت أو حساس ضغط زيت تالف.\nالاحتمال الثاني: مضخة زيت ضعيفة.\nالفحص الرخيص أولا: قس مستوى الزيت فورا، افحص الفيشة.\nإذا كانت لمبة الزيت مشتعلة والمحرك يصدر صوتا، أطفئ المحرك فورا ولا تمش.",
-battery:"الاحتمال الأول: البطارية انتهت أو الدينامو لا يشحن.\nالاحتمال الثاني: تهريب كهرباء والمحرك طافي.\nالفحص الرخيص أولا: قس الفولتية، افحص القشاط والتوصيلات، افحص الأضواء الداخلية التي تبقى مشتعلة.",
-ac:"الاحتمال الأول: نقص غاز أو فلتر مكيف مسدود.\nالاحتمال الثاني: كمبريسر ضعيف أو مروحة لا تعمل.\nالفحص الرخيص أولا: نظف فلتر المكيف، افحص المروحة، افحص ضغط الغاز عند فني.",
-steering:"الاحتمال الأول: نقص زيت باور أو قشاط الباور مرتخي.\nالاحتمال الثاني: مضخة باور ضعيفة.\nالفحص الرخيص أولا: افحص مستوى زيت الباور، افحص القشاط، افحص التوصيلات."
-};
+const SYM={no_start:"الاحتمال الأول: البطارية ضعيفة أو الدينامو.\nالفحص الرخيص أولا: قس الفولتية 12.6 طافي، 13.8 شغال.",misfire:"الاحتمال الأول: بلكات أو كويلات.\nافحص البلكات واحدا واحدا.",fuel:"الاحتمال الأول: حساس الهواء MAF أو حساس الأكسجين.\nنظف فلتر الهواء وحساس الهواء.",overheat:"الاحتمال الأول: نقص ماء أو مروحة أو ثرموستات.\nلا تمش إذا ارتفعت الحرارة.",brake:"الاحتمال الأول: بريكات مستهلكة.\nافحص مستوى زيت الفرامل.",noise:"اكتب وصف الصوت في الأسفل.",oil:"الاحتمال الأول: نقص زيت أو حساس ضغط زيت.\nقس مستوى الزيت فورا.",battery:"الاحتمال الأول: البطارية أو الدينامو.\nقس الفولتية.",ac:"الاحتمال الأول: نقص غاز أو فلتر مكيف.\nنظف الفلتر.",steering:"الاحتمال الأول: نقص زيت باور أو قشاط مرتخي.\nافحص زيت الباور."};
 function $(id){return document.getElementById(id)}
 function fmt(n){return Number(n||0).toLocaleString('ar-IQ')+" د.ع"}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function changeVehicle(){let v=$('vehicleSelect').value;$('activeImg').src=IMG[v]||IMG.sedan;$('vehicleCaption').textContent="المركبة الحالية: "+$('vehicleSelect').selectedOptions[0].text+" - صورة شفافة";}
 function showScene(k){if(IMG[k]){$('systemImg').src=IMG[k];$('systemImg').style.display='block';$('systemCaption').textContent="القسم الحالي: "+k;}}
-function changeLang(){let l=$('langSelect').value;if(l==='ckb'){document.documentElement.lang='ckb';alert('کوردی سۆرانی - وەشانی V2')}else if(l==='en'){document.documentElement.lang='en';document.dir='ltr';alert('English version - V2')}else{document.documentElement.lang='ar';document.dir='rtl'}}
-function startDemo(){$('connStatus').textContent="⚠️ وضع تجريبي: القيم محاكاة وليست من سيارة حقيقية.";$('voltVal').textContent="13.8 V";$('tempVal').textContent="98 °C";$('rpmVal').textContent="6750";updateHealth([])}
-function connectObd(){if(!('bluetooth' in navigator)){$('connStatus').textContent="❌ المتصفح لا يدعم Web Bluetooth. استعمل Chrome على أندرويد.";return}$('connStatus').textContent="⏳ جارٍ الاتصال... اختر جهاز ELM327 من القائمة.";navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['0000fff0-0000-1000-8000-00805f9b34fb']}).then(d=>{$('connStatus').textContent="✅ متصل بـ: "+d.name}).catch(e=>{$('connStatus').textContent="❌ فشل الاتصال: "+e.message})}
-function updateHealth(codes){let h=100;if(codes.length===1)h=85;else if(codes.length===2)h=70;else if(codes.length>=3)h=55;else h=100;$('healthVal').textContent=h+"%";$('healthNote').textContent=codes.length===0?"الحالة: ممتازة - لا توجد أكواد أعطال.":"الحالة تقدير تقريبي من عدد الأكواد: "+codes.length+" كود - تحتاج صيانة."}
-function diagnoseSymptom(){let k=$('symptomSelect').value;let b=$('symptomBox');b.style.display='block';b.textContent="🩺 تشخيص بدون جهاز:\n"+(SYM[k]||"اختر عرضا أولا.");}
-function diagnoseSound(){let t=$('soundInput').value.trim();let b=$('soundBox');b.style.display='block';if(!t){b.textContent="اكتب وصف الصوت أولا، مثال: طقة عند اللف.";
+function changeLang(){let l=$('langSelect').value;if(l==='ckb'){alert('کوردی سۆرانی - V3')}else if(l==='en'){document.dir='ltr';alert('English - V3')}else{document.dir='rtl'}}
+function startDemo(){$('connStatus').textContent="⚠️ وضع تجريبي.";$('voltVal').textContent="13.8 V";$('tempVal').textContent="98 °C";$('rpmVal').textContent="6750";updateHealth([])}
+function connectObd(){if(!('bluetoo
