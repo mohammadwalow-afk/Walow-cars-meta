@@ -300,40 +300,39 @@ function calcProfit(){let buy=Number($('buyPrice').value||0),sell=Number($('sell
 function showCarInfo(){let b=$('carInfoBox');b.style.display='block';b.textContent=CARS[$('carModelSelect').value];}
 let qc=["P0300","P0171","C0035","C0110","B0001","U0100","P0562","P0087"];$('quickChips').innerHTML=qc.map(c=>'<button class="chip" onclick="document.getElementById(\'codeInput\').value=\''+c+'\';searchCode()">'+c+'</button>').join("");
 renderHistory();renderCustomers();renderAppts();renderParts();updateStats();updateHealth([]);// V5 - Pro Max
- darkMode = true;
+ var darkMode = true;
 function toggleMode(){
   darkMode = !darkMode;
-  let bg = darkMode ? "#050a14" : "#f1f5f9";
-  let cardBg = darkMode ? "#0f172a" : "#ffffff";
-  let txt = darkMode ? "#f1f5f9" : "#111827";
-  document.body.setAttribute("style", "background:" + bg + " !important; color:" + txt + " !important");
-  document.querySelectorAll('.card').forEach(c=>{
-    c.setAttribute("style", "background:" + cardBg + " !important; color:" + txt + " !important; border-color:" + (darkMode ? "#1e293b" : "#e5e7eb") + " !important");
-  });
-  document.querySelectorAll('input, select, textarea').forEach(i=>{
-    i.setAttribute("style", "background:" + cardBg + " !important; color:" + txt + " !important");
-  });
-  document.querySelectorAll('h1, h2, h3, .title, label, .note').forEach(e=>{
-    e.setAttribute("style", "color:" + txt + " !important");
-  });
+  var bg = darkMode ? "#050a14" : "#f1f5f9";
+  var cardBg = darkMode ? "#0f172a" : "#ffffff";
+  var txt = darkMode ? "#f1f5f9" : "#111827";
+  document.body.style.background = bg;
+  document.body.style.color = txt;
+  document.querySelectorAll('.card').forEach(function(c){ c.style.background = cardBg; c.style.color = txt; });
+  document.querySelectorAll('input, select').forEach(function(i){ i.style.background = cardBg; i.style.color = txt; });
+  alert(darkMode ? "تم: الوضع الليلي" : "تم: الوضع النهاري - صار أبيض");
 }
 function backupData(){
-  let customers = localStorage.getItem("walow_customers") || "[]";
-  let checks = localStorage.getItem("walow_v3") || "[]";
-  let appts = localStorage.getItem("walow_appts") || "[]";
-  let parts = localStorage.getItem("walow_parts") || "[]";
-  let text = "نسخة احتياطية Walow Pro Ultra - " + new Date().toLocaleString('ar-IQ') + "\n\nالزبائن:\n" + customers + "\n\nالفحوصات:\n" + checks + "\n\nالمواعيد:\n" + appts + "\n\nالقطع:\n" + parts;
-  let blob = new Blob([text], {type:"text/plain;charset=utf-8"});
-  let a = document.createElement("a");
+  var text = "نسخة Walow Pro Ultra\nالزبائن: " + (localStorage.getItem("walow_customers") || "[]") + "\nالفحوصات: " + (localStorage.getItem("walow_v3") || "[]");
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "walow-backup.txt";
   document.body.appendChild(a);
   a.click();
   a.remove();
-  alert("تم تحميل النسخة الاحتياطية. ستجد ملف walow-backup.txt في التنزيلات.");
+  alert("تم تحميل ملف walow-backup.txt");
 }
 function voiceSearch(){
-  alert("قل الكود هكذا: بي صفر ثلاثة صفر صفر");
+  var code = prompt("اكتب رمز العطل، مثال: P0300");
+  if(!code) return;
+  var m = code.toUpperCase().match(/[PCBU]\d{4}/);
+  if(m){
+    document.getElementById('codeInput').value = m[0];
+    searchCode();
+  } else {
+    alert("اكتب الكود هكذا: P0300");
+  }
 }
 </script>
 </body>
