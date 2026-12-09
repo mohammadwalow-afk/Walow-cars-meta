@@ -1,0 +1,17 @@
+{
+  "name": "Walow Pro Ultra — فحص أعطال المركبات",
+  "short_name": "Walow OBD",
+  "description": "تطبيق فحص أعطال المركبات الاحترافي للورش — محمد ولو",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
